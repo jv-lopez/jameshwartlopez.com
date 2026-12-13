@@ -11,6 +11,24 @@ import {
 import { siteConfig } from "@/config/site";
 import Link from "next/link";
 
+const NAV_LINKS = [
+  { href: "/about", label: "About" },
+  { href: "/organizers", label: "Organizers" },
+  { href: "/contact", label: "Contact" },
+];
+
+function NavLinks() {
+  return (
+    <>
+      {NAV_LINKS.map(({ href, label }) => (
+        <li key={href}>
+          <Link href={href}>{label}</Link>
+        </li>
+      ))}
+    </>
+  );
+}
+
 export function Header() {
   return (
     <header className="sticky top-0 z-50 w-full border-b border-border/40 bg-background/95 backdrop-blur supports-[backdrop-filter]:bg-background/60">
@@ -19,15 +37,7 @@ export function Header() {
           {siteConfig.name}
         </a>
         <ul className="hidden md:flex gap-x-3">
-          <li>
-            <Link href={"/experience"}> Experience</Link>
-          </li>
-          <li>
-            <Link href={"/about"}>About</Link>
-          </li>
-          <li>
-            <Link href={"/contact"}>Contact</Link>
-          </li>
+          <NavLinks />
         </ul>
         <Sheet>
           <SheetTrigger asChild>
@@ -45,15 +55,7 @@ export function Header() {
               <SheetTitle>{siteConfig.name}</SheetTitle>
               <SheetDescription>
                 <ul className="flex flex-col gap-y-2 text-base">
-                  <li>
-                    <Link href={"/experience"}> Experience</Link>
-                  </li>
-                  <li>
-                    <Link href={"/about"}>About</Link>
-                  </li>
-                  <li>
-                    <Link href={"/contact"}>Contact</Link>
-                  </li>
+                  <NavLinks />
                 </ul>
               </SheetDescription>
             </SheetHeader>

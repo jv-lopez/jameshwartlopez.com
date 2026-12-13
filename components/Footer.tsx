@@ -44,7 +44,7 @@ export function Footer() {
             </div>
           </Link>
           <Link
-            href={siteConfig.links.twitter}
+            href={siteConfig.links.meta}
             target="_blank"
             rel="noreferrer"
           >

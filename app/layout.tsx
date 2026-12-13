@@ -6,12 +6,14 @@ import { Footer } from "@/components/Footer";
 import { cn } from "@/lib/utils";
 import { ThemeProvider } from "@/providers/ThemeProvider";
 import { Toaster } from "@/components/ui/sonner";
+import { siteConfig } from "@/config/site";
 
 const inter = Inter({ subsets: ["latin"] });
 
 export const metadata: Metadata = {
+  metadataBase: new URL(siteConfig.url),
   title: "Jameshwart Lopez",
-  description: "Creating something that matters",
+  description: siteConfig.description,
 };
 
 export default function RootLayout({

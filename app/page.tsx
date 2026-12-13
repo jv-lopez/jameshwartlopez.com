@@ -22,11 +22,11 @@ export default function Home() {
           Creating something that matters
         </h1>
         <Balancer className="max-w-[750px] text-center text-lg font-light text-foreground">
-          As a full-stack engineer, I want to build something special. Something
-          I want to share, something that I will be proud of.
+          As a full-stack engineer, I want to build something special. Right now
+          that&apos;s ChessNam, a home for Philippine chess.
         </Balancer>
         <Link
-          href={"/experience"}
+          href={"/about"}
           className={cn(
             buttonVariants({
               size: "xl",
